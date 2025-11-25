@@ -37,14 +37,6 @@ a.google {
 	background: #4787ed;
 }
 
-a.facebook {
-	background: #4267b2;
-}
-
-a.twitter {
-	background: #1da1f2;
-}
-
 button:hover {
 	background-color: #c83f45;
 }
@@ -94,10 +86,6 @@ input[type=password]:not(:focus):invalid {
 hr {
 	border-top: 1px solid #d9d9d9;
 	border-bottom: none;
-}
-
-p.instructions {
-	font-weight: 400;
 }
 
 p.help {

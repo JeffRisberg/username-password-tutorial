@@ -1,40 +1,78 @@
-# todos-express-starter
+# todos-express-password
 
-This is a starter kit for building a todo app with sign in functionality using
-[Express](https://expressjs.com/), [Passport](https://www.passportjs.org/) and
-[SQLite](https://www.sqlite.org/).
+This app illustrates how to use [Passport](https://www.passportjs.org/) with
+[Express](https://expressjs.com/) to sign users in with a username and password.
+Use this example as a starting point for your own web applications.
 
-The following is a list of complete, working example apps that have been built
-using this kit as a starting point.
+## Quick Start
 
-* [todos-express-password](https://github.com/passport/todos-express-password)
+To run this app, clone the repository and install dependencies:
 
-  Illustrates how to sign in with a username and password.
+```bash
+$ git clone https://github.com/passport/todos-express-password.git
+$ cd todos-express-password
+$ npm install
+```
 
-* [todos-express-password-flash](https://github.com/passport/todos-express-password-flash)
+Then start the server.
 
-  Illustrates how to sign in with a username and password and use the flash for
-  informative messages.
+```bash
+$ npm start
+```
 
-* [todos-express-google](https://github.com/passport/todos-express-google)
+Navigate to [`http://localhost:3000`](http://localhost:3000).
 
-  Illustrates how to sign in with Google via OpenID Connect.
+## Tutorial
 
-* [todos-express-google-oauth2](https://github.com/passport/todos-express-google-oauth2)
+Follow along with the step-by-step [Username & Password Tutorial](https://www.passportjs.org/tutorials/password/)
+to learn how this app was built.
 
-  Illustrates how to sign in with Google via OAuth 2.0.
+## Overview
 
-* [todos-express-email](https://github.com/passport/todos-express-email)
+This app illustrates how to build a todo app with sign in functionality using
+Express, Passport, and the [`passport-local`](https://www.passportjs.org/packages/passport-local/)
+strategy.
 
-  Illustrates how to sign in with email via magic link.
+This app is a traditional web application, in which application logic and data
+persistence resides on the server.  HTML pages and forms are rendered by the
+server and client-side JavaScript is not utilized (or kept to a minimum).
 
-* [todos-express-auth0](https://github.com/passport/todos-express-auth0)
+This app is built using the Express web framework.  Data is persisted to a
+[SQLite](https://www.sqlite.org/) database.  HTML pages are rendered using [EJS](https://ejs.co/)
+templates, and are styled using vanilla CSS.
 
-  Illustrates how to implement sign in by integrating with Auth0 via OpenID Connect.
+When a user first arrives at this app, they are prompted to sign in.  Once
+authenticated, a login session is established and maintained between the server
+and the user's browser with a cookie.
 
-* [todos-express-openidconnect](https://github.com/passport/todos-express-openidconnect)
+After signing in, the user can view, create, and edit todo items.  Interaction
+occurs by clicking links and submitting forms, which trigger HTTP requests.
+The browser automatically includes the cookie set during login with each of
+these requests.
 
-  Illustrates how to implement sign in by integrating with an identity provider (IdP) via OpenID Connect.
+When the server receives a request, it authenticates the cookie and restores the
+login session, thus authenticating the user.  It then accesses or stores records
+in the database associated with the authenticated user.
+
+## Next Steps
+
+* Extend with credential management.
+
+  Study [todos-express-password-credential-management](https://github.com/passport/todos-express-password-credential-management)
+  to learn how to use the [Credential Managment](https://www.w3.org/TR/credential-management-1/)
+  API to help the user store and select their password.
+
+* Add social login.
+
+  Study [todos-express-google](https://github.com/passport/todos-express-google)
+  to learn how to let users sign in with their social network account, using
+  their existing profile and avoiding the need to sign up and repeatedly enter
+  account details.
+
+* Add passwordless.
+
+  Study [todos-express-webauthn](https://github.com/passport/todos-express-webauthn)
+  to learn how to let users sign in with biometrics or a security key.
 
 ## License
 
